@@ -41,5 +41,8 @@ Changelog = "https://github.com/dongheun89/codef-client/blob/main/CHANGELOG.md"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+codef_client = ["py.typed"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
