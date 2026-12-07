@@ -1,5 +1,11 @@
 # codef-client
 
+[![CI](https://github.com/dongheun89/codef-client/actions/workflows/ci.yml/badge.svg)](https://github.com/dongheun89/codef-client/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+[한국어](#한국어)
+
 A small Python client for **CODEF** card approval-history lookups
 (`/v1/kr/card/p/account/approval-list`) with the six major Korean card issuers.
 
@@ -36,6 +42,12 @@ except CodefError as error:
 
 ```bash
 pip install codef-client
+```
+
+Before the first PyPI release, or to use the latest `main`:
+
+```bash
+pip install git+https://github.com/dongheun89/codef-client
 ```
 
 Only one runtime dependency: [`cryptography`](https://cryptography.io/) (for the
@@ -131,6 +143,8 @@ python -m venv .venv
 
 The tests use generated RSA keys, fake tokens and mocked responses; no network
 call and no real card data is involved.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
