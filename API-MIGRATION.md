@@ -9,7 +9,7 @@ Import name: `codef_client`
 ```
 codef-card-pkg/
 ├── pyproject.toml          PEP 621, setuptools>=77, MIT, 의존성 cryptography>=42 하나
-├── LICENSE                 MIT (Copyright (c) 2026 DongHeun)
+├── LICENSE                 MIT (Copyright (c) 2026 Tira)
 ├── README.md               영문 본문 + 한국어 절
 ├── API-MIGRATION.md        이 문서
 ├── src/codef_client/
