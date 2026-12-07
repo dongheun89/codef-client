@@ -1,0 +1,40 @@
+name: Publish to PyPI
+
+# GitHub 릴리스를 게시하면 PyPI에 올립니다 (Trusted Publishing, 토큰 불필요).
+# 사전 준비: PyPI에서 이 저장소·워크플로(publish.yml)·environment(pypi)를
+# trusted publisher로 등록해야 합니다. CONTRIBUTING.md 참고.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
