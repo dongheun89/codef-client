@@ -1,5 +1,6 @@
 # codef-client
 
+[![PyPI](https://img.shields.io/pypi/v/codef-client.svg)](https://pypi.org/project/codef-client/)
 [![CI](https://github.com/dongheun89/codef-client/actions/workflows/ci.yml/badge.svg)](https://github.com/dongheun89/codef-client/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -44,7 +45,7 @@ except CodefError as error:
 pip install codef-client
 ```
 
-Before the first PyPI release, or to use the latest `main`:
+To use the latest unreleased `main`:
 
 ```bash
 pip install git+https://github.com/dongheun89/codef-client
