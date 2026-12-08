@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "codef-client"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python client for CODEF card approval lookups: encrypted issuer login, approval history, and two-way authentication for Korean card issuers"
 readme = "README.md"
 requires-python = ">=3.9"
