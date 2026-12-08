@@ -53,7 +53,7 @@ from .connection import (
 )
 from .errors import CodefError, ErrorCode, ProviderHint, Topic
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "APPROVAL_PATH",

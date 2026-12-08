@@ -5,6 +5,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
 ### Fixed
 
 - Ship the `py.typed` marker (PEP 561) so type checkers use the package's annotations.
@@ -32,5 +34,6 @@ First public release.
   message text is classified in memory and never surfaced.
 - Korean and English message catalogs (`codef_client.messages`).
 
-[Unreleased]: https://github.com/dongheun89/codef-client/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/dongheun89/codef-client/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/dongheun89/codef-client/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/dongheun89/codef-client/releases/tag/v0.1.0
