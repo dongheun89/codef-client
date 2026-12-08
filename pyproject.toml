@@ -41,5 +41,22 @@ Changelog = "https://github.com/dongheun89/codef-client/blob/main/CHANGELOG.md"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+codef_client = ["py.typed"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Test closures are called inside the loop iteration that defines them.
+"tests/*" = ["B023"]
+
+[tool.mypy]
+files = ["src"]

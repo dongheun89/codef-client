@@ -25,6 +25,7 @@ import urllib.request
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any, cast
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import padding
@@ -189,6 +190,8 @@ def encrypt_password(public: str, password: str) -> str:
     a key that cannot be used, fails here without echoing either value.
     """
     public = validate_public_key(public)
+    # Any: a non-RSA key is rejected below through AttributeError, not by type.
+    key: Any
     if public.startswith("-----BEGIN"):
         key = serialization.load_pem_public_key(public.encode("ascii"))
     else:
@@ -459,10 +462,12 @@ def two_way_challenge(
     business type must match, and the four session fields must be present and
     consistent. A missing session is never guessed.
     """
-    data = response.get("data")
+    # Any: the response is untrusted JSON; each shape is checked before use.
+    data: Any = response.get("data")
     result = response.get("result") or {}
     code = result.get("code")
-    outer = data
+    outer: Any = data
+    source: Any
     if (code in ("CF-03002", "CF-04034")) and isinstance(data, dict):
         if code == "CF-04034" and organization != LOTTE_ORGANIZATION:
             return None
@@ -602,7 +607,7 @@ def query_approvals(
         def sender(token, body):
             return post_approval(token, body, environment=environment, opener=opener)
 
-    organization = organization or payload.get("organization")
+    organization = cast(str, organization or payload.get("organization"))
     for attempt in range(MAX_CHALLENGES + 1):
         response = sender(token, request)
         code = response["result"].get("code")
@@ -705,7 +710,8 @@ def summarize_approvals(data) -> ApprovalSummary:
                 r"-?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?", amount
             ):
                 raise ValueError()
-            status = statuses.get(row.get("resCancelYN"))
+            cancel_flag: Any = row.get("resCancelYN")
+            status = statuses.get(cancel_flag)
             if not status:
                 raise ValueError()
             counts[status] += 1

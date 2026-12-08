@@ -9,7 +9,7 @@ Built-in languages: ``ko`` (default, the original Korean wording) and ``en``.
 
 from __future__ import annotations
 
-from typing import Mapping
+from collections.abc import Mapping
 
 KOREAN: dict[str, str] = {
     # 입력 검증
@@ -166,7 +166,10 @@ ENGLISH: dict[str, str] = {
         "Official code note: identity verification is required first. "
         "Check the issuer's identity verification instructions."
     ),
-    "provider.CF-12108": "KB Card ownership verification is required. Add the card number and the first 2 digits of its password.",
+    "provider.CF-12108": (
+        "KB Card ownership verification is required. "
+        "Add the card number and the first 2 digits of its password."
+    ),
     "provider.CF-12401": "The issuer reported missing login parameters. Nothing was retried automatically.",
     "provider.CF-12834": "The lookup was blocked after a wrong card password. Do not retry; check with the issuer.",
     "provider.CF-12851": "The issuer reported a missing user name. Pass user_name.",
