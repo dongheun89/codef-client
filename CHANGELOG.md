@@ -5,6 +5,14 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Ship the `py.typed` marker (PEP 561) so type checkers use the package's annotations.
+
+### Changed
+
+- Development: `ruff` and `mypy` configuration, checked in CI. No behaviour change.
+
 ## [0.1.0] - 2026-12-07
 
 First public release.

@@ -7,10 +7,10 @@ data is involved.
 import base64
 import io
 import json
+import unicodedata
 import unittest
 import urllib.error
 import urllib.parse
-import unicodedata
 from unittest.mock import Mock, patch
 
 from cryptography.hazmat.primitives import serialization

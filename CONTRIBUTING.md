@@ -7,11 +7,13 @@ Bug reports, issuer quirks and documentation fixes are welcome.
 
 ```bash
 python -m venv .venv
-.venv/bin/pip install -e ".[test]"
+.venv/bin/pip install -e ".[test]" ruff mypy
 .venv/bin/pytest
+.venv/bin/ruff check src tests
+.venv/bin/mypy
 ```
 
-CI runs the same tests on Python 3.9–3.13 for every pull request.
+CI runs the tests on Python 3.9–3.13 and the lint checks for every pull request.
 
 ## Never post real data
 
